@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Marden Barangan | Portfolio • CV • Certificates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-body: #fefefe;
+      --bg-surface: #ffffff;
+      --text-primary: #171717;
+      --text-secondary: #4b5563;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --border-light: #e5e7eb;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --hover-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      --tag-bg: #f1f5f9;
+      --footer-bg: #f8fafc;
+      --transition: all 0.25s ease;
+      --modal-overlay: rgba(0,0,0,0.5);
+    }
+
+    body.dark {
+      --bg-body: #0a0c10;
+      --bg-surface: #14181f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-light: #2d3a44;
+      --tag-bg: #1e293b;
+      --footer-bg: #0f1217;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      --modal-overlay: rgba(0,0,0,0.7);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background 0.3s, color 0.2s;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 100;
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo a {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      background: var(--tag-bg);
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      border-radius: 2rem;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    /* CTA BUTTON STYLE (WEBSITE BUILDER LINK) */
+    .btn-builder {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(16,185,129,0.3);
+    }
+    .btn-builder:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 8px 18px rgba(16,185,129,0.4);
+    }
+
+    section {
+      padding: 5rem 0;
+      scroll-margin-top: 80px;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero { padding: 4rem 0 3rem; }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .hero-content { flex: 1; }
+
+    /* ROTATING BADGE ANIMATION */
+    .hero-badge {
+      background: var(--tag-bg);
+      display: inline-block;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      transition: opacity 0.4s ease, transform 0.3s;
+      white-space: nowrap;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-highlight { color: var(--accent); }
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin: 1.5rem 0;
+      max-width: 1000px;
+    }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border-light); color: var(--text-primary); background: var(--bg-surface); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* Avatar with "outside the circle" animation */
+    .hero-avatar { 
+      flex: 0.8; 
+      text-align: center;
+      position: relative;
+    }
+    .tilt-container { 
+      perspective: 1000px; 
+      width: fit-content; 
+      margin: 0 auto;
+      position: relative;
+    }
+    .tilt-inner {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      transition: transform 0.1s ease-out;
+      transform-style: preserve-3d;
+      border-radius: 50%;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+    }
+    @keyframes outsideGlow {
+      0% { box-shadow: 0 0 0 0 rgba(59,130,246,0), 0 0 0 0 rgba(59,130,246,0.2); transform: scale(1); }
+      50% { box-shadow: 0 0 0 15px rgba(59,130,246,0.15), 0 0 0 5px rgba(59,130,246,0.3); transform: scale(1.02); }
+      100% { box-shadow: 0 0 0 0 rgba(59,130,246,0), 0 0 0 0 rgba(59,130,246,0); transform: scale(1); }
+    }
+    .tilt-inner { animation: outsideGlow 3s ease-in-out infinite; }
+    .main-avatar-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--bg-surface);
+      display: block;
+    }
+    .second-avatar-img {
+      position: absolute;
+      bottom: 10px; right: 5px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: floatOutside 2.5s ease-in-out infinite;
+    }
+    @keyframes floatOutside {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.05); box-shadow: 0 15px 25px rgba(59,130,246,0.3); }
+      100% { transform: translateY(0px) scale(1); }
+    }
+
+    /* Skills Marquee */
+    .skills-marquee-wrapper {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 0.5rem 0 1rem;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+    .skills-track {
+      display: flex;
+      width: max-content;
+      gap: 12px;
+      animation: marquee-scroll 32s linear infinite;
+    }
+    .skills-track:hover { animation-play-state: paused; }
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .skill-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.75rem 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s;
+      box-shadow: var(--card-shadow);
+    }
+    .skill-card i { color: var(--accent); }
+    .skill-card:hover { background: var(--accent); color: white; transform: translateY(-3px); }
+    .skill-card:hover i { color: white; }
+
+    /* Projects & Certificates */
+    .projects-grid, .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .project-card, .cert-card {
+      background: var(--bg-surface);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      cursor: pointer;
+    }
+    .project-card.visible, .cert-card.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover, .cert-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: var(--hover-shadow); }
+    .project-video-container {
+      width: 100%;
+      background: #000;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+    .project-video {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .project-info, .cert-info { padding: 1.5rem; }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .tech-stack span { background: var(--tag-bg); padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.7rem; }
+    .cert-img { width: 100%; height: 180px; object-fit: cover; }
+    .cert-title { font-weight: 700; }
+    .cert-issuer, .cert-date { font-size: 0.85rem; color: var(--text-secondary); }
+    
+    /* Lightbox */
+    .lightbox {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1100; cursor: pointer;
+      opacity: 0; visibility: hidden;
+      transition: 0.2s;
+    }
+    .lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+
+    /* CV Section */
+    .cv-section {
+      background: var(--bg-surface);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .btn-cv {
+      background: var(--accent);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+    }
+    .btn-cv:hover { background: var(--accent-dark); }
+
+    /* Contact */
+    .contact-wrapper {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--border-light);
+    }
+    .contact-info { flex: 1; min-width: 220px; }
+    .contact-form { flex: 1; min-width: 260px; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--bg-body);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .submit-btn:hover { background: var(--accent-dark); }
+    .form-feedback { margin-top: 10px; font-size: 0.85rem; text-align: center; }
+
+    footer {
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-light);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .social-links { display: flex; justify-content: center; gap: 1.8rem; margin: 1rem 0; }
+    .social-links a { color: var(--text-secondary); font-size: 1.4rem; transition: color 0.2s; }
+    .social-links a:hover { color: var(--accent); }
+    .back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--accent); color: white;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0; visibility: hidden;
+      transition: 0.3s;
+      border: none;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+    
+    /* Modal for website builder */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-container {
+      background: var(--bg-surface);
+      max-width: 550px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+      border: 1px solid var(--border-light);
+      transform: scale(0.95);
+      transition: transform 0.2s;
+    }
+    .modal-overlay.active .modal-container { transform: scale(1); }
+    .website-options { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+    .website-option {
+      background: var(--tag-bg);
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .website-option:hover { border-color: var(--accent); transform: translateX(6px); }
+    .website-option.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .option-icon { font-size: 2rem; width: 50px; text-align: center; }
+    .option-text { flex: 1; }
+    .price-tag { font-weight: 800; color: var(--accent); }
+    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
+    .btn-modal { padding: 0.7rem 1.5rem; border-radius: 2rem; font-weight: 600; border: none; cursor: pointer; }
+    .btn-modal-primary { background: var(--accent); color: white; }
+    .btn-modal-secondary { background: var(--tag-bg); color: var(--text-primary); }
+    .payment-method { background: var(--bg-body); border-radius: 1rem; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
+    
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .tilt-inner { width: 200px; height: 200px; }
+      .second-avatar-img { width: 70px; height: 70px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo"><a href="#">Marden<span class="hero-highlight">.</span>dev</a></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+      <button class="btn-builder" id="builderTriggerBtn"><i class="fas fa-magic"></i> Create Your Website</button>
+      <button class="theme-toggle" id="darkmode-toggle"><i class="fas fa-moon"></i> <span>Dark</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge" id="rotatingBadge">
+        <i class="fas fa-laptop-code"></i> Computer Engineering • Software Developer
+      </div>
+      <h1>Marden <span class="hero-highlight">Barangan</span></h1>
+      <p class="hero-desc">I am a Computer Engineering student & intern with hands-on experience in Technician and web dev, embedded systems, and IoT. Building smart solutions with clean code.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> Explore my work</a>
+        <a href="#cv" class="btn btn-outline"><i class="fas fa-download"></i> Download CV</a>
+        <button class="btn btn-outline" id="heroBuilderBtn"><i class="fas fa-globe"></i> Start a Website</button>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="tilt-container" id="tiltContainer">
+        <div class="tilt-inner">
+          <img src="new.jpg" alt="Marden Barangan" class="main-avatar-img" onerror="this.src='https://via.placeholder.com/280?text=Marden'">
+          <img src="bar.jpg" alt="Second image" class="second-avatar-img" onerror="this.src='https://via.placeholder.com/100'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">⚡ Technical Skills</h2>
+  </div>
+  <div class="skills-marquee-wrapper">
+    <div class="skills-track" id="skillsTrack"></div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Featured projects</h2>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card">
+        <div class="project-video-container">
+          <video class="project-video" controls preload="metadata">
+            <source src="arduino-projects.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="project-info">
+          <h3>Measuring Height Devices</h3>
+          <p>Embedded automation using C++ & sensors for data logging.</p>
+          <div class="tech-stack"><span>Arduino</span><span>C++</span><span>Sensors</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-video-container">
+          <video class="project-video" controls preload="metadata">
+            <source src="video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="project-info">
+          <h3>Student Management System</h3>
+          <p>Responsive dashboards for real-time data visualization.</p>
+          <div class="tech-stack"><span>HTML/CSS</span><span>JavaScript</span><span>API</span></div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-video-container">
+          <video class="project-video" controls preload="metadata">
+            <source src="wind.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="project-info">
+          <h3>Wind-Solar Charging Station</h3>
+          <p>IoT prototype with alert mechanisms.</p>
+          <div class="tech-stack"><span>Python</span><span>IoT</span><span>MQTT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certificates Section - FULLY RESTORED with the missing certificate -->
+<section id="certificates">
+  <div class="container">
+    <h2 class="section-title">📜 Certifications</h2>
+    <div class="certificates-grid" id="certificatesGrid">
+      <div class="cert-card" data-full-img="IITES.png">
+        <img class="cert-img" src="Intro.png" alt="Intro to IoT" onerror="this.src='https://via.placeholder.com/300x180?text=IoT+Cert'">
+        <div class="cert-info">
+          <div class="cert-title">Intro to IoT & Embedded Systems</div>
+          <div class="cert-issuer">Coursera</div>
+          <div class="cert-date">2025</div>
+        </div>
+      </div>
+      <div class="cert-card" data-full-img="cyber.png">
+        <img class="cert-img" src="Cyber.jpg" alt="Cybersecurity" onerror="this.src='https://via.placeholder.com/300x180?text=Cyber+Cert'">
+        <div class="cert-info">
+          <div class="cert-title">Cybersecurity & IoT</div>
+          <div class="cert-issuer">Industry Cert</div>
+          <div class="cert-date">2025</div>
+        </div>
+      </div>
+      <div class="cert-card" data-full-img="IAI.png">
+        <img class="cert-img" src="ai.jpg" alt="AI" onerror="this.src='https://via.placeholder.com/300x180?text=AI+Cert'">
+        <div class="cert-info">
+          <div class="cert-title">Intro to Artificial Intelligence (AI)</div>
+          <div class="cert-issuer">AI Cert</div>
+          <div class="cert-date">2025</div>
+        </div>
+      </div>
+      <!-- RESTORED: 1020 Safety Training Consultancy certificate -->
+      <div class="cert-card" data-full-img="cert-1020.jpg">
+        <img class="cert-img" src="logo 1020.png" alt="Safety" onerror="this.src='https://via.placeholder.com/300x180?text=Safety+Cert'">
+        <div class="cert-info">
+          <div class="cert-title">1020 Safety Training Consultancy</div>
+          <div class="cert-issuer">Safety Org</div>
+          <div class="cert-date">2025</div>
+        </div>
+      </div>
+      <div class="cert-card" data-full-img="dmw cert.jpg">
+        <img class="cert-img" src="dmw.png" alt="DMW" onerror="this.src='https://via.placeholder.com/300x180?text=DMW'">
+        <div class="cert-info">
+          <div class="cert-title">DMW Internship Certificate</div>
+          <div class="cert-issuer">Dept of Migrant Workers</div>
+          <div class="cert-date">2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV Section -->
+<section id="cv">
+  <div class="container">
+    <h2 class="section-title">📄 Curriculum Vitae</h2>
+    <div class="cv-section">
+      <div class="cv-text">
+        <h3>Marden Barangan — Computer Engineering</h3>
+        <p>Intern @ Dept of Migrant Workers | Arduino & Web Dev | IoT Enthusiast</p>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary);">📞 0995 306 9825 | 📧 mardenbarangan0728@gmail.com | Laoag City, Ilocos Norte</p>
+      </div>
+      <div class="cv-actions">
+        <a href="marde-cv.pdf" download class="btn-cv">
+          <i class="fas fa-file-pdf"></i> Download CV (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Let's connect</h2>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>Have a project, collaboration, or internship opportunity? I'm open to work and innovation.</p>
+        <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
+          <p><i class="fas fa-envelope" style="color:var(--accent); margin-right:8px;"></i> mardenbarangan0728@gmail.com</p>
+          <p><i class="fab fa-github" style="color:var(--accent); margin-right:8px;"></i> github.com/mardenbarangan</p>
+          <p><i class="fab fa-linkedin" style="color:var(--accent); margin-right:8px;"></i> linkedin.com/in/mardenbarangan</p>
+          <p><i class="fas fa-phone" style="color:var(--accent); margin-right:8px;"></i> 0995 306 9825</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="demo-contact-form">
+          <div class="form-group"><input type="text" placeholder="Your name" id="name" required></div>
+          <div class="form-group"><input type="email" placeholder="Email address" id="email" required></div>
+          <div class="form-group"><textarea rows="4" placeholder="Message" id="message" required></textarea></div>
+          <button type="submit" class="submit-btn">Send message <i class="fas fa-paper-plane"></i></button>
+          <div class="form-feedback"></div>
+        </form>
+      </div>
+      <div class="contact-side-image" style="flex: 0.5; min-width: 150px; display: flex; align-items: center; justify-content: center;">
+        <img src="new.jpg" alt="Marden Barangan" style="width: 100%; max-width: 150px; border-radius: 50%; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2); border: 3px solid var(--accent);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="social-links">
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">© 2026 Marden Barangan — Computer Engineering Portfolio</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTopBtn"><i class="fas fa-arrow-up"></i></button>
+<div id="certLightbox" class="lightbox"><img id="lightboxImg" src="" alt="Certificate Full View"></div>
+
+<!-- Website Builder Payment Modal -->
+<div id="websiteModal" class="modal-overlay">
+  <div class="modal-container">
+    <h3><i class="fas fa-rocket"></i> Build Your Dream Website</h3>
+    <p>Choose a template & complete payment to start. After payment, you'll be redirected to the website builder.</p>
+    <div class="website-options" id="websiteOptions">
+      <div class="website-option" data-type="business">
+        <div class="option-icon"><i class="fas fa-chart-line"></i></div>
+        <div class="option-text"><h4>Business / Corporate</h4><p>Modern layout, SEO ready, contact forms</p></div>
+        <div class="price-tag">$49</div>
+      </div>
+      <div class="website-option" data-type="portfolio">
+        <div class="option-icon"><i class="fas fa-user-astronaut"></i></div>
+        <div class="option-text"><h4>Portfolio / Creative</h4><p>Showcase work, animations, blog ready</p></div>
+        <div class="price-tag">$39</div>
+      </div>
+      <div class="website-option" data-type="ecommerce">
+        <div class="option-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="option-text"><h4>E-Commerce Store</h4><p>Product catalog, cart & payments</p></div>
+        <div class="price-tag">$99</div>
+      </div>
+    </div>
+    <div class="payment-method" id="paymentSummary">
+      <i class="fas fa-credit-card"></i> Secure payment via Stripe/PayPal (demo)
+    </div>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-secondary" id="closeModalBtn">Cancel</button>
+      <button class="btn-modal btn-modal-primary" id="confirmPaymentBtn">Proceed to Payment & Launch</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // Skills marquee
+  const skillsList = [
+    { icon: 'fab fa-html5', label: 'HTML5' }, { icon: 'fab fa-css3-alt', label: 'CSS3' },
+    { icon: 'fab fa-js', label: 'JavaScript' }, { icon: 'fab fa-python', label: 'Python' },
+    { icon: 'fas fa-code', label: 'C++' }, { icon: 'fas fa-microchip', label: 'Arduino' },
+    { icon: 'fab fa-react', label: 'React' }, { icon: 'fab fa-figma', label: 'Figma' }
+  ];
+  const track = document.getElementById('skillsTrack');
+  if(track) {
+    [...skillsList, ...skillsList].forEach(s => {
+      const card = document.createElement('div'); card.className = 'skill-card';
+      card.innerHTML = `<i class="${s.icon}"></i>${s.label}`;
+      track.appendChild(card);
+    });
+  }
+  
+  // Dark mode
+  const toggleBtn = document.getElementById('darkmode-toggle');
+  const body = document.body;
+  function setTheme(isDark) {
+    body.classList.toggle('dark', isDark);
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    toggleBtn.innerHTML = isDark ? '<i class="fas fa-sun"></i> <span>Light</span>' : '<i class="fas fa-moon"></i> <span>Dark</span>';
+  }
+  const saved = localStorage.getItem('theme');
+  setTheme(saved === 'dark');
+  toggleBtn.addEventListener('click', () => setTheme(!body.classList.contains('dark')));
+  
+  // Back to top
+  const backBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', () => backBtn.classList.toggle('show', window.scrollY > 400));
+  backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  
+  // Avatar tilt effect
+  const tiltContainer = document.getElementById('tiltContainer');
+  if(tiltContainer) {
+    const inner = tiltContainer.querySelector('.tilt-inner');
+    let bounds = tiltContainer.getBoundingClientRect();
+    window.addEventListener('resize', () => bounds = tiltContainer.getBoundingClientRect());
+    tiltContainer.addEventListener('mousemove', (e) => {
+      const rotateY = ((e.clientX - bounds.left - bounds.width/2) / (bounds.width/2)) * 12;
+      const rotateX = ((e.clientY - bounds.top - bounds.height/2) / (bounds.height/2)) * -12;
+      inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    tiltContainer.addEventListener('mouseleave', () => inner.style.transform = '');
+  }
+  
+  // Rotating badge
+  const badge = document.getElementById('rotatingBadge');
+  const roles = [
+    '<i class="fas fa-laptop-code"></i> Computer Engineering • Software Developer',
+    '<i class="fas fa-microchip"></i> Embedded Systems • IoT Specialist',
+    '<i class="fas fa-robot"></i> AI & Automation Enthusiast',
+    '<i class="fas fa-shield-alt"></i> Cybersecurity • Hardware Security'
+  ];
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx+1) % roles.length;
+    badge.style.opacity = '0';
+    setTimeout(() => { badge.innerHTML = roles[idx]; badge.style.opacity = '1'; }, 150);
+  }, 3500);
+  
+  // Lightbox for certificates
+  const lightbox = document.getElementById('certLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.cert-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const fullImg = card.getAttribute('data-full-img');
+      if(fullImg) { lightboxImg.src = fullImg; lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
+    });
+  });
+  lightbox.addEventListener('click', () => { lightbox.classList.remove('active'); document.body.style.overflow = ''; lightboxImg.src = ''; });
+  
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.project-card, .cert-card').forEach(el => observer.observe(el));
+  
+  // Contact form
+  const form = document.getElementById('demo-contact-form');
+  const feedback = document.querySelector('.form-feedback');
+  if(form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg) {
+        feedback.innerHTML = '<span style="color:#ef4444;">Please fill all fields.</span>';
+        setTimeout(() => feedback.innerHTML = '', 2500);
+        return;
+      }
+      if(!email.includes('@')) {
+        feedback.innerHTML = '<span style="color:#ef4444;">Valid email required.</span>';
+        setTimeout(() => feedback.innerHTML = '', 2500);
+        return;
+      }
+      feedback.innerHTML = '<span style="color:#22c55e;">Thanks! I\'ll reply soon.</span>';
+      form.reset();
+      setTimeout(() => feedback.innerHTML = '', 4000);
+    });
+  }
+  
+  // WEBSITE BUILDER PAYMENT + REDIRECT
+  const modal = document.getElementById('websiteModal');
+  const builderBtns = [document.getElementById('builderTriggerBtn'), document.getElementById('heroBuilderBtn')];
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const confirmBtn = document.getElementById('confirmPaymentBtn');
+  let selectedType = 'business';
+  const options = document.querySelectorAll('.website-option');
+  
+  options.forEach(opt => {
+    opt.addEventListener('click', () => {
+      options.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      selectedType = opt.getAttribute('data-type');
+      const price = opt.querySelector('.price-tag').innerText;
+      document.getElementById('paymentSummary').innerHTML = `<i class="fas fa-credit-card"></i> Selected: ${opt.querySelector('h4').innerText} - ${price} (demo payment)`;
+    });
+  });
+  // default select first
+  if(options.length) options[0].classList.add('selected');
+  
+  function openModal() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeModal() { modal.classList.remove('active'); document.body.style.overflow = ''; }
+  builderBtns.forEach(btn => { if(btn) btn.addEventListener('click', openModal); });
+  if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+  
+  confirmBtn.addEventListener('click', () => {
+    const selected = document.querySelector('.website-option.selected');
+    const planName = selected?.querySelector('h4')?.innerText || "Website Package";
+    const price = selected?.querySelector('.price-tag')?.innerText || "$49";
+    confirmBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Processing...';
+    confirmBtn.disabled = true;
+    setTimeout(() => {
+      alert(`✅ Payment successful! (${planName} - ${price})\nYou will now be redirected to the website builder to create your dream site.`);
+      // Redirect to the Microweber setup wizard link as requested
+      window.location.href = "https://856481.web.microweber.me/admin/setup-wizard";
+      closeModal();
+      confirmBtn.disabled = false;
+      confirmBtn.innerHTML = 'Proceed to Payment & Launch';
+    }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
