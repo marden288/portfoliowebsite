@@ -487,6 +487,7 @@
     .btn-modal-secondary { background: var(--tag-bg); color: var(--text-primary); }
     .payment-method { background: var(--bg-body); border-radius: 1rem; padding: 1rem; margin-top: 1rem; font-size: 0.9rem; }
     
+    /* Additional responsive */
     @media (max-width: 768px) {
       .hero-content h1 { font-size: 2.2rem; }
       .tilt-inner { width: 200px; height: 200px; }
@@ -593,7 +594,7 @@
   </div>
 </section>
 
-<!-- Certificates Section - FULLY RESTORED with the missing certificate -->
+<!-- Certificates Section - Includes the new ICpEP Blockchain Certificate -->
 <section id="certificates">
   <div class="container">
     <h2 class="section-title">📜 Certifications</h2>
@@ -637,6 +638,15 @@
           <div class="cert-title">DMW Internship Certificate</div>
           <div class="cert-issuer">Dept of Migrant Workers</div>
           <div class="cert-date">2025</div>
+        </div>
+      </div>
+      <!-- **** NEW ICpEP CERTIFICATE ADDED **** -->
+      <div class="cert-card" data-full-img="cert coe.jpg">
+        <img class="cert-img" src="coe.jpg" alt="ICpEP Blockchain Certificate" onerror="this.src='https://via.placeholder.com/300x180?text=ICpEP+Cert'">
+        <div class="cert-info">
+          <div class="cert-title">Blockchain in Digital Identity Systems</div>
+          <div class="cert-issuer">ICpEP Region 1 Chapter</div>
+          <div class="cert-date">April 2026</div>
         </div>
       </div>
     </div>
@@ -803,14 +813,18 @@
     setTimeout(() => { badge.innerHTML = roles[idx]; badge.style.opacity = '1'; }, 150);
   }, 3500);
   
-  // Lightbox for certificates
+  // Lightbox for certificates - includes new certificate support
   const lightbox = document.getElementById('certLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   document.querySelectorAll('.cert-card').forEach(card => {
     card.addEventListener('click', (e) => {
       e.stopPropagation();
       const fullImg = card.getAttribute('data-full-img');
-      if(fullImg) { lightboxImg.src = fullImg; lightbox.classList.add('active'); document.body.style.overflow = 'hidden'; }
+      if(fullImg) { 
+        lightboxImg.src = fullImg; 
+        lightbox.classList.add('active'); 
+        document.body.style.overflow = 'hidden'; 
+      }
     });
   });
   lightbox.addEventListener('click', () => { lightbox.classList.remove('active'); document.body.style.overflow = ''; lightboxImg.src = ''; });
